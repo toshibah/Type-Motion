@@ -1,0 +1,15 @@
+
+services:
+  - type: static
+    name: typemotion-app
+    env: static
+    buildCommand: npm install && npm run build
+    publishPath: ./dist
+    envVars:
+      - key: API_KEY
+        sync: false
+        description: "Your Google Gemini API Key"
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: max-age=31536000
